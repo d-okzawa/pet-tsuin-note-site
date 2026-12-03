@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>お問い合わせ | ペット通院ノート</title>
+<style>
+body { background: #faf6ee; color: #272d28; margin: 0; font: 1rem/1.8 system-ui, sans-serif }
+main { max-width: 42rem; margin: auto; padding: 2rem 1.25rem 4rem }
+a { color: #375742; text-underline-offset: .22em }
+nav { display: flex; flex-wrap: wrap; gap: 1rem }
+nav a { display: inline-flex; min-height: 44px; align-items: center }
+h1 { line-height: 1.35 }
+</style>
+<script>
+(function () {
+  var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSeZR5_1hghOdopWCql1ha5oWVwkFQtBAcAi_VFN49eaMNeDjA/viewform";
+  var ENTRY_VERSION = "entry.461002156";
+  var ENTRY_DEVICE = "entry.1813857189";
+  var target = FORM;
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var v = (q.get("v") || "").slice(0, 100);
+    var d = (q.get("d") || "").slice(0, 100);
+    var parts = ["usp=pp_url"];
+    if (v) parts.push(ENTRY_VERSION + "=" + encodeURIComponent(v));
+    if (d) parts.push(ENTRY_DEVICE + "=" + encodeURIComponent(d));
+    target = FORM + "?" + parts.join("&");
+  } catch (e) {}
+  window.__contactTarget = target;
+  window.location.replace(target);
+})();
+</script>
+</head>
+<body>
+<main>
+<nav aria-label="ページ案内">
+<a href="./index.html">ペット通院ノート</a>
+<a href="./privacy.html">プライバシーポリシー</a>
+<a href="./terms.html">利用規約</a>
+</nav>
+<h1>お問い合わせ</h1>
+<p>お問い合わせフォームへ移動しています。自動で切り替わらない場合は、下のリンクを開いてください。</p>
+<p><a id="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeZR5_1hghOdopWCql1ha5oWVwkFQtBAcAi_VFN49eaMNeDjA/viewform">お問い合わせフォームを開く</a></p>
+<script>
+if (window.__contactTarget) document.getElementById("form-link").href = window.__contactTarget;
+</script>
+</main>
+<footer style="max-width:42rem;margin:auto;padding:0 1.25rem 2rem;font-size:.9rem">提供者：本アプリの提供者</footer>
+</body>
+</html>
